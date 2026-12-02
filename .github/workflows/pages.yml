@@ -32,9 +32,7 @@ jobs:
       - name: Build portfolio
         env:
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
-        run: |
-          node node_modules/vite/bin/vite.js build --base "${PAGES_BASE:-/}"
-          node scripts/prepare-github-pages.mjs "${PAGES_BASE:-/}"
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/client

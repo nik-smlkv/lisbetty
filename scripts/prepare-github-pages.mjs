@@ -1,8 +1,11 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { resolveConfig } from "vite";
 
-const output = "dist/client";
-const base = (process.argv[2] || "/").replace(/\/$/, "");
+// Read the same resolved base and output directory used by npm run build.
+const config = await resolveConfig({}, "build");
+const output = config.build.outDir;
+const base = config.base.replace(/\/$/, "");
 const routes = [
   "cv",
   "cases/pro",
