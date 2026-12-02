@@ -125,9 +125,10 @@
 
   .home-shell .home-hero { justify-content: flex-start; padding-top: clamp(24px, 5svh, 44px); }
   .home-shell .home-title { line-height: 1.02; }
-  .home-shell .home-hero-meta { margin-top: 16px; font-size: 12px; }
+  .home-shell .home-title-frame .home-selection-size { bottom: calc(100% + 6px); }
+  .home-shell .home-hero-meta { margin-top: 4px; font-size: 16px; }
   .home-shell .home-introduction { display: flex; flex-direction: column; gap: clamp(20px, 4svh, 32px); margin-top: clamp(12px, 2.5svh, 24px); }
-  .home-shell .home-description { font-size: 15px; line-height: 1.4; }
+  .home-shell .home-description { font-size: 18px; line-height: 1.35; }
   .home-shell .home-personal { width: 100%; justify-content: center; padding: 0; }
   .home-shell .home-video-message { --home-portrait-size: clamp(128px, 22svh, 160px); align-items: center; }
   .home-shell .home-portrait, .home-shell .home-video-controls { width: var(--home-portrait-size); }
@@ -138,6 +139,10 @@
   .home-shell .home-project-heading h2, .home-shell .project-card:nth-child(n+3) .home-project-heading h2 { font-size: 30px; letter-spacing: -.035em; }
   .home-shell .home-project-heading p { margin-top: 10px; max-width: 100%; font-size: 18px; line-height: 1.35; text-align: left; }
   .home-shell .project-card .project-media { aspect-ratio: 4 / 5; border-radius: 22px; }
+}
+@media (max-width: 375px) {
+  .home-shell .home-hero-meta { margin-inline: clamp(-10px, calc((100vw - 340px) / 2), 0px); gap: 4px; letter-spacing: -.04em; }
+  .home-shell .home-hero-email { letter-spacing: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-shell .project-card:hover .project-artwork { transform: none; }
