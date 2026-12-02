@@ -208,6 +208,9 @@
 @media (width < 1500px) {
   .home-shell .home-headline-layer--role { font-size: clamp(40px, min(7.5vw, 13svh), 166px); }
 }
+@media (1024px <= width < 1500px) {
+  .home-shell .home-headline-layer--role { font-size: clamp(40px, min(8.35vw, 15.5svh), 166px); }
+}
 @media (max-width: 700px) {
   .home-shell .home-intro-stage { width: calc(100% - 32px); }
   .home-shell .home-frame-drag-cursor { width: 14px; height: 18px; }

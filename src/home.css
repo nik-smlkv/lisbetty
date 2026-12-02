@@ -116,6 +116,10 @@
   .home-shell .home-introduction { margin-top: clamp(20px, 5svh, 56px); }
   .home-shell .home-description { font-size: clamp(16px, calc(1vw + 7px), 22px); }
 }
+@media (1024px <= width < 1500px) {
+  .home-shell { --home-title-size: clamp(56px, min(10.75vw, 19svh), 204px); }
+  .home-shell .home-hero-meta { font-size: 18px; }
+}
 @media (max-width: 700px) {
   .home-shell { --home-title-size: clamp(36px, min(13.5vw, 8.5svh), 76px); }
 
