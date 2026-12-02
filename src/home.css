@@ -26,7 +26,15 @@
 .home-shell .home-width { width: min(calc(100% - 2 * var(--site-gutter)), var(--site-max-width)); margin-inline: auto; }
 .home-shell #portfolio, .home-shell #contacts { scroll-margin-top: 112px; }
 .home-shell :focus-visible { outline-color: var(--home-accent-dark); }
-.home-shell .home-hero { min-height: calc(100svh - var(--home-header-height)); display: flex; flex-direction: column; justify-content: center; padding-block: 4px 68px; position: relative; top: -32px; }
+.home-shell .home-hero {
+  min-height: calc(100svh - var(--home-header-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4px 68px;
+  position: relative;
+  top: -32px;
+}
 .home-shell .home-title {
   margin: 0; padding: 0; font-size: var(--home-title-size);
   font-weight: 580; line-height: 1.08; letter-spacing: -.03em;
@@ -47,7 +55,7 @@
 .home-shell .home-hero-email-measure { visibility: hidden; }
 .home-shell .home-hero-email:is(:hover, :focus-visible), .home-shell .home-hero-email[data-copy-state="copied"] { color: #111111; }
 .home-shell .home-hero-region { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; margin-left: auto; text-align: right; }
-.home-shell .home-introduction { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(60px, 11vw, 200px); margin-top: clamp(64px, calc(4vw + 24px), 96px); align-items: start; }
+.home-shell .home-introduction { margin-top: clamp(64px, calc(4vw + 24px), 96px); }
 .home-shell .home-description { max-width: 680px; margin: 0; font-size: 24px; line-height: 1.45; letter-spacing: -.015em; color: var(--home-ink); }
 .home-shell .home-personal { display: flex; justify-content: flex-end; padding-top: 5px; }
 .home-shell .home-portrait { width: clamp(152px, 14.5vw, 204px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--home-surface); }
@@ -84,9 +92,6 @@
   .home-shell .home-project-heading { margin-top: 32px; }
   .home-shell .project-media { border-radius: 36px; }
 }
-@media (max-width: 1000px) {
-  .home-shell .home-introduction { gap: 48px; grid-template-columns: minmax(0, 1fr) 230px; }
-}
 @media (min-width: 701px) {
   .home-shell .project-card.project-sopen { grid-column: 1 / span 7; grid-row: 2; }
   .home-shell .project-card.project-dana { grid-column: 9 / span 4; grid-row: 2 / span 2; margin-top: clamp(64px, 8vw, 160px); }
@@ -94,7 +99,7 @@
   .home-shell .project-card:is(.project-sopen, .project-cryptify) .project-media { aspect-ratio: 3 / 2; }
   .home-shell .project-sopen .project-artwork :is(img, video) { object-position: center top; }
   .home-shell .project-cryptify .project-artwork img { object-fit: contain; }
-  .home-shell .home-introduction { grid-template-columns: minmax(0, 1fr) clamp(340px, 38vw, 500px); gap: clamp(32px, 4vw, 72px); }
+  .home-shell .home-introduction { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 38vw, 500px); gap: clamp(32px, 4vw, 72px); align-items: start; }
   .home-shell .home-video-message { display: grid; grid-template-columns: minmax(0, 1fr) clamp(152px, 14.5vw, 204px); gap: 20px; width: 100%; align-items: center; }
   .home-shell .home-portrait { grid-column: 2; grid-row: 1; align-self: start; }
   .home-shell .home-video-side { grid-column: 1; grid-row: 1; min-width: 0; min-height: clamp(152px, 14.5vw, 204px); display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 12px; align-items: center; }
@@ -102,19 +107,27 @@
   .home-shell .home-transcript-reveal { grid-column: 1; grid-row: 1; transform: translateX(14px) scale(.96); transform-origin: right center; }
   .home-shell .home-video-transcript { margin-top: 0; border-radius: 20px 20px 4px 20px; }
 }
-@media (max-width: 800px) {
-  .home-shell .home-hero-meta { margin-top: 32px; }
+@media (width < 1500px) {
+  .home-shell { --home-title-size: clamp(56px, min(9.5vw, 17svh), 204px); }
+  .home-shell .home-hero { top: auto; padding-block: clamp(24px, 5svh, 64px) clamp(28px, 6svh, 72px); }
+  .home-shell .home-selection-frame.home-title-frame { display: block; width: 100%; padding: .06em clamp(12px, 2vw, 32px) .1em; }
+  .home-shell .home-hero-meta { flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 4px; font-size: 13px; }
+  .home-shell .home-hero-region { min-height: 0; white-space: nowrap; }
+  .home-shell .home-introduction { margin-top: clamp(20px, 5svh, 56px); }
+  .home-shell .home-description { font-size: clamp(16px, calc(1vw + 7px), 22px); }
 }
 @media (max-width: 700px) {
-  .home-shell { --home-title-size: clamp(60px, 22vw, 112px); }
+  .home-shell { --home-title-size: clamp(36px, min(13.5vw, 8.5svh), 76px); }
 
-  .home-shell .home-title { font-size: var(--home-title-size); padding-inline: 0; letter-spacing: -.03em; line-height: 1.02; }
-  .home-shell .home-title-frame { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: .045em .055em .08em; }
-  .home-shell .home-introduction { display: flex; flex-direction: column; gap: 36px; margin-top: 60px; }
-  .home-shell .home-hero-meta { gap: 8px 20px; }
-  .home-shell .home-personal { width: 100%; padding: 0; }
-  .home-shell .home-portrait { width: 160px; }
-  .home-shell .home-video-controls { width: 160px; }
+  .home-shell .home-hero { justify-content: flex-start; padding-top: clamp(24px, 5svh, 44px); }
+  .home-shell .home-title { line-height: 1.02; }
+  .home-shell .home-hero-meta { margin-top: 16px; font-size: 12px; }
+  .home-shell .home-introduction { display: flex; flex-direction: column; gap: clamp(20px, 4svh, 32px); margin-top: clamp(12px, 2.5svh, 24px); }
+  .home-shell .home-description { font-size: 15px; line-height: 1.4; }
+  .home-shell .home-personal { width: 100%; justify-content: center; padding: 0; }
+  .home-shell .home-video-message { --home-portrait-size: clamp(128px, 22svh, 160px); align-items: center; }
+  .home-shell .home-portrait, .home-shell .home-video-controls { width: var(--home-portrait-size); }
+  .home-shell .home-video-controls { margin-inline: auto; }
   .home-shell .home-project-list { grid-template-columns: minmax(0, 1fr); gap: 76px; }
   .home-shell .project-card, .home-shell .project-card:nth-child(-n+2) { grid-column: auto; }
   .home-shell .home-project-heading { display: block; margin-top: 20px; }
