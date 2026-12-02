@@ -260,7 +260,7 @@
   .home-shell .home-brand { font-size: 13px; padding-block: 9px; }
   .home-shell .home-header-actions { gap: 7px; font-size: 11px; }
   .home-shell .home-status { min-height: 40px; padding: 10px 12px; gap: 7px; }
-  .home-shell .home-menu-toggle { min-height: 40px; min-width: 78px; padding: 10px 12px; gap: 8px; }
+  .home-shell .home-menu-toggle { min-height: 40px; min-width: 78px; padding: 10px 12px; gap: 8px; font-size: 15px; }
   .home-shell .home-header-actions[data-menu-open="true"] .home-status { opacity: 1; visibility: visible; }
   .home-shell .home-menu {
     top: 52px;
@@ -272,10 +272,10 @@
     align-items: stretch;
     gap: 1px;
     translate: 0 -8px;
-    font-size: 16px;
+    font-size: 15px;
   }
-  .home-shell .home-menu a { justify-content: space-between; min-height: 48px; border-radius: 12px; padding-inline: 16px; }
-  .home-shell .home-menu .home-menu-track { justify-content: flex-start; gap: 9px; margin-top: 4px; border-radius: 0 0 12px 12px; font-size: 16px; }
+  .home-shell .home-menu a { justify-content: space-between; min-height: 48px; border-radius: 12px; padding-inline: 16px; font-size: inherit; }
+  .home-shell .home-menu .home-menu-track { justify-content: flex-start; gap: 9px; margin-top: 4px; border-radius: 0 0 12px 12px; }
   .home-shell .home-menu .home-menu-track { margin-left: 0; margin-top: 12px; padding-top: 16px; }
   .home-shell .home-menu-track-full { display: inline; }
   .home-shell #portfolio, .home-shell #contacts { scroll-margin-top: 88px; }

@@ -125,8 +125,8 @@
 
   .home-shell .home-hero { justify-content: flex-start; padding-block: clamp(24px, 5svh, 44px) 112px; }
   .home-shell .home-title { line-height: 1.02; }
-  .home-shell .home-title-frame .home-selection-size { bottom: calc(100% + 6px); }
-  .home-shell .home-hero-meta { margin-top: 4px; font-size: 16px; }
+  .home-shell .home-title-frame .home-selection-size { top: calc(100% + 4px); bottom: auto; }
+  .home-shell .home-hero-meta { margin-top: 16px; font-size: 16px; }
   .home-shell .home-introduction { display: flex; flex-direction: column; gap: clamp(20px, 4svh, 32px); margin-top: clamp(12px, 2.5svh, 24px); }
   .home-shell .home-description { font-size: 18px; line-height: 1.35; }
   .home-shell .home-personal { width: 100%; justify-content: center; padding: 0; }
