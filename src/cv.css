@@ -1,0 +1,282 @@
+.site-navigation a[aria-current="page"] { font-weight: 700; }
+
+.cv-page.page-width {
+  max-width: var(--site-content-width);
+  padding-top: clamp(40px, 5vw, 80px);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.cv-intro { padding-bottom: clamp(36px, 5vw, 72px); }
+
+.cv-heading h1 {
+  margin: 0;
+  margin-inline-start: -.025em;
+  font: 580 clamp(48px, 7.4vw, 112px)/1.02 var(--body);
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+
+.cv-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 14px 0 0;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+.cv-location { color: var(--muted); }
+
+.cv-contact-details { width: min(100%, max(360px, 33.333vw)); margin: clamp(24px, 3.3vw, 48px) 0 0; }
+.cv-contact-details div {
+  display: grid;
+  grid-template-columns: minmax(82px, .24fr) minmax(0, 1fr);
+  gap: 7px 16px;
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: 10px;
+  border-top: 1px solid rgb(17 17 17 / 14%);
+  font-size: 18px;
+}
+.cv-contact-details div:last-child { border-bottom: 1px solid rgb(17 17 17 / 14%); }
+.cv-contact-details dt { color: var(--muted); font-size: 14px; }
+.cv-contact-details dd { margin: 0; overflow-wrap: anywhere; }
+
+.cv-section {
+  display: grid;
+  grid-template-columns: minmax(180px, .31fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 62px);
+  padding-block: clamp(28px, 3.6vw, 54px);
+  border-top: 1px solid rgb(17 17 17 / 14%);
+}
+
+.cv-section[aria-labelledby="cv-about"] { border-top: 0; }
+
+.cv-section h2 {
+  margin: 0;
+  font: 400 18px/1.4 var(--body);
+  color: var(--muted);
+  letter-spacing: -.018em;
+  text-transform: none;
+}
+
+.cv-about p { margin: 0; }
+.cv-about p + p { margin-top: 10px; }
+
+.cv-job + .cv-job {
+  margin-top: clamp(21px, 2.35vw, 35px);
+  padding-top: clamp(21px, 2.35vw, 35px);
+  border-top: 1px solid rgb(17 17 17 / 14%);
+}
+
+.cv-job-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 20px;
+}
+
+.cv-job h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.25;
+}
+
+.cv-company { margin: 4px 0 0; font-size: .95em; }
+.cv-company a { display: inline-flex; align-items: center; gap: 5px; }
+.cv-company-location, .cv-period { color: var(--muted); }
+.cv-period { margin: 2px 0 0; font-size: 14px; white-space: nowrap; text-align: right; }
+
+.cv-highlights { margin: 13px 0 0; padding-inline-start: 21px; }
+.cv-highlights li + li { margin-top: 7px; }
+.cv-highlights li::marker { color: var(--muted); }
+
+
+.cv-page + .contacts { padding-top: clamp(84px, 11vw, 184px); }
+.cv-page + .contacts .site-footer { padding-block-start: clamp(90px, 12vw, 180px); }
+
+@media (max-width: 700px) {
+  .cv-page.page-width { padding-top: 32px; font-size: 16px; }
+  .cv-contact-details div { grid-template-columns: minmax(82px, .24fr) minmax(0, 1fr); gap: 3px 12px; }
+  .cv-section { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+}
+
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 56px;
+  margin-top: 24px;
+  padding: 11px 18px;
+  border-radius: 100px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(17 17 17 / 25%);
+  background: transparent;
+  color: #111111;
+  transition: color 340ms ease;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.cv-download::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #111111; clip-path: inset(0 100% 0 0); transition: clip-path 760ms cubic-bezier(.25, .8, .25, 1); }
+.cv-download:is(:hover, :focus-visible) { color: #fff; }
+.cv-download:is(:hover, :focus-visible)::before { clip-path: inset(0); }
+.cv-download:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.cv-period span { display: block; }
+.cv-company-description {
+  margin: 15px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid rgb(17 17 17 / 17%);
+  font-size: .93em;
+}
+.cv-education-entry + .cv-education-entry {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(17 17 17 / 14%);
+}
+.cv-education-entry h3 { margin: 0; font-size: 18px; line-height: 1.45; color: #111111; }
+.cv-education-entry h3 span { white-space: nowrap; font-size: 14px; font-weight: 400; color: var(--muted); }
+.cv-education-entry p { margin: 5px 0 0; }
+.cv-education-note { font-size: 16px; font-style: normal; color: #111111; }
+
+.cv-shell .home-menu a[aria-current="page"] { color: var(--home-muted); }
+.cv-shell .cv-job h3, .cv-shell .cv-education-entry h3 { font-weight: 500; }
+.cv-shell .cv-contact-details a { display: inline-flex; align-items: center; min-height: 44px; transition: color 180ms ease; }
+.cv-shell .cv-contact-details a:hover { color: var(--home-muted); }
+.cv-shell .cv-contact-details div { padding-block: 6px; }
+@media (max-width: 700px) {
+  .cv-heading h1 { font-size: clamp(36px, 8.5vw, 58px); overflow-wrap: anywhere; }
+  .cv-contact-details dt { font-size: 14px; }
+  .cv-contact-details div { font-size: 16px; }
+  .cv-education-entry h3 span { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-download, .cv-download::before { transition: none; }
+}
+html[data-motion="reduced"] .cv-download,
+html[data-motion="reduced"] .cv-download::before { transition: none; }
+
+.cv-job-identity { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+.cv-company-icon { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; }
+.cv-company-icon img { width: 100%; height: 100%; object-fit: contain; }
+.cv-company-icon:empty { visibility: hidden; }
+.cv-copy-email { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: color 180ms ease; }
+.cv-copy-email:is(:hover, :focus-visible) { color: #111111; }
+.cv-skill-groups { margin: 0; }
+.cv-skill-groups > div { display: grid; grid-template-columns: minmax(150px, .4fr) minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid rgb(17 17 17 / 14%); }
+.cv-skill-groups > div:first-child { padding-top: 0; }
+.cv-skill-groups dt { color: #111111; font-size: 18px; font-weight: 500; }
+.cv-skill-groups dd { margin: 0; }
+@media (max-width: 700px) {
+  .cv-skill-groups > div { grid-template-columns: 1fr; gap: 6px; }
+  .cv-job-identity { align-items: flex-start; gap: 12px; }
+}
+
+@media (max-width: 1000px) {
+  .cv-job-header { grid-template-columns: minmax(0, 1fr); }
+  .cv-period { margin-top: 0; text-align: left; padding-left: 56px; }
+}
+@media (max-width: 700px) {
+  .cv-period { padding-left: 0; }
+}
+
+/* Compact CV reading grid, shared by contact rules and section content. */
+.cv-page { --cv-label-width: clamp(220px, 25vw, 320px); }
+.cv-contact-details { width: 100%; }
+.cv-contact-details div { grid-template-columns: var(--cv-label-width) minmax(0, 1fr); gap: 24px; }
+.cv-section { width: 100%; grid-template-columns: var(--cv-label-width) minmax(0, 1fr); gap: 24px; }
+.cv-job { font-size: 16px; line-height: 1.45; }
+.cv-job-header { gap: 8px 16px; }
+.cv-job h3 { font-size: 18px; line-height: 1.45; }
+.cv-job-identity { gap: 8px; }
+.cv-company-icon { flex-basis: 18px; width: 18px; height: 18px; margin-top: 1px; }
+.cv-company { margin-top: 3px; font-size: 14px; color: var(--muted); }
+.cv-period { margin: 0; line-height: 1.45; }
+.cv-company-description { margin-top: 14px; padding: 0; border: 0; font-size: 16px; color: var(--muted); }
+.cv-highlights { margin-top: 14px; padding-left: 17px; }
+.cv-highlights li + li { margin-top: 8px; }
+.cv-job + .cv-job { margin-top: 28px; padding-top: 28px; }
+@media (max-width: 1100px) {
+  .cv-page { --cv-label-width: 190px; }
+}
+@media (max-width: 1000px) {
+  .cv-period { padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .cv-page { --cv-label-width: 82px; }
+  .cv-section { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .cv-contact-details div { gap: 12px; }
+  .cv-job-identity { gap: 8px; }
+}
+
+.cv-job-identity > div { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.cv-company { margin: 0; }
+.cv-school img { display: inline-block; width: 16px; height: 16px; object-fit: contain; vertical-align: -.12em; margin-right: 7px; }
+
+.cv-company .cv-company-icon { display: inline-flex; margin: 0 6px 0 0; vertical-align: middle; }
+
+/* Shared typography for all CV content sections. */
+.cv-section { font-size: 16px; line-height: 1.45; color: #111111; }
+.cv-school { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.cv-skill-groups dd { font-size: 16px; line-height: 1.45; color: #111111; }
+
+/* Keep shared footer labels readable on the CV page too. */
+.home-shell.cv-shell .home-contact-label { font-size: 14px; }
+@media (max-width: 700px) { .home-shell.cv-shell .home-brand { font-size: 14px; } }
+
+/* CV title role and shared secondary type scale. */
+.cv-identity { font-size: 20px; margin-top: 8px; }
+.cv-identity > span:first-child { font-weight: 600; }
+.cv-company,
+.cv-period,
+.cv-school,
+.cv-education-entry h3 span,
+.cv-contact-details dt,
+.cv-copy-email,
+.cv-company-description { font-size: 15px; }
+.home-shell.cv-shell .home-contact-label { font-size: 15px; }
+
+.cv-identity .cv-location { font-size: 20px; font-weight: 400; }
+
+/* Intro contact list: uniform text and link treatment. */
+.cv-shell .cv-contact-details dt,
+.cv-shell .cv-contact-details dd,
+.cv-shell .cv-contact-details a,
+.cv-shell .cv-contact-details .cv-copy-email {
+  font-size: 16px;
+  color: #111111;
+}
+.cv-shell .cv-contact-details a:is(:hover, :focus-visible),
+.cv-shell .cv-contact-details .cv-copy-email:is(:hover, :focus-visible) {
+  color: #111111;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Directional underline for CV contact links. */
+.cv-shell .cv-contact-details a,
+.cv-shell .cv-contact-details .cv-copy-email {
+  text-decoration: none;
+  background-image: linear-gradient(#111111, #111111);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: right calc(50% + .65em);
+  transition: background-size 480ms cubic-bezier(.22, 1, .36, 1);
+}
+.cv-shell .cv-contact-details a:is(:hover, :focus-visible),
+.cv-shell .cv-contact-details .cv-copy-email:is(:hover, :focus-visible) {
+  text-decoration: none;
+  background-size: 100% 1px;
+  background-position: left calc(50% + .65em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-shell .cv-contact-details a,
+  .cv-shell .cv-contact-details .cv-copy-email { transition: none; }
+}
+html[data-motion="reduced"] .cv-shell .cv-contact-details a,
+html[data-motion="reduced"] .cv-shell .cv-contact-details .cv-copy-email { transition: none; }
+
+.cv-shell .cv-contact-details dt { color: var(--muted); }
