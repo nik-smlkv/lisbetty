@@ -440,6 +440,7 @@ export function App() {
   const isProPage = pathname === PRO_PATH;
   const isCryptifyPage = pathname === CRYPTIFY_PATH;
   const websiteCase = websiteCases[pathname];
+  const nextProject = websiteCase ? projects[(projects.findIndex(project => project.href === pathname) + 1) % projects.length] : null;
   const isCasePage = Boolean(websiteCase) || isCryptifyPage || isProPage || pathname === SMART_HOME_PATH || Boolean(scenario);
   const isHomePage = !isCvPage && !isCasePage;
 
@@ -466,7 +467,7 @@ export function App() {
           <div className="home-content">
             <HomeHeader currentPage="case" />
             <div id="main-content" tabIndex={-1}>
-              {websiteCase ? <WebsiteCasePage project={websiteCase} /> : isCryptifyPage ? <CryptifyPage /> : isProPage ? <ProPage /> : <SmartHomePage scenario={scenario} />}
+              {websiteCase ? <WebsiteCasePage project={websiteCase} nextProject={nextProject} /> : isCryptifyPage ? <CryptifyPage /> : isProPage ? <ProPage /> : <SmartHomePage scenario={scenario} />}
               <CaseBackToTop />
             </div>
             <HomeContacts />

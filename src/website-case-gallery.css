@@ -18,9 +18,11 @@
 .website-case-gallery-track {
   position: absolute;
   inset: 0;
-  transform: translateX(calc(-1 * var(--gallery-position) * var(--gallery-step)));
+  transform: translateX(calc(-1 * var(--gallery-position) * var(--gallery-step) + var(--gallery-drag, 0px)));
   transition: transform var(--gallery-duration) var(--gallery-ease);
 }
+
+.website-case-gallery-track[data-dragging] { transition: none; }
 
 .website-case-gallery-slot {
   position: absolute;

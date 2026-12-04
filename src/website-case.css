@@ -275,6 +275,26 @@
   border-radius: 6px;
 }
 
+.website-case-next {
+  --case-radius: 32px;
+  margin-top: 64px;
+}
+
+.website-case-next .case-next-project { margin-top: 0; }
+.website-case-next .case-next-project-label { margin-bottom: 16px; }
+.website-case-next .case-next-project-card {
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+}
+.website-case-next .case-next-project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.website-case-next .case-next-project-copy { padding: 20px 24px 24px; }
+
 @media (width > 700px) {
   .website-case-gallery {
     display: block;
