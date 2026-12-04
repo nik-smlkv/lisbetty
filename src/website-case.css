@@ -18,6 +18,10 @@
   --project-accent: #344a39;
 }
 
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  html:has(.website-case) { overscroll-behavior-y: none; }
+}
+
 .website-case-hero {
   isolation: isolate;
   position: relative;
