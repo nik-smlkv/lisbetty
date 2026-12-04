@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { sitePath } from "./site-path.js";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/csr/ArrowDown";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
@@ -5,7 +6,15 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { WebsiteCaseGallery } from "./WebsiteCaseGallery.jsx";
 import "./website-case.css";
 
+const mobileGallery = window.matchMedia("(max-width: 700px)");
+const isMobileGallery = () => mobileGallery.matches;
+function subscribeToGallerySize(listener) {
+  mobileGallery.addEventListener("change", listener);
+  return () => mobileGallery.removeEventListener("change", listener);
+}
+
 export function WebsiteCasePage({ project }) {
+  const showSlider = useSyncExternalStore(subscribeToGallerySize, isMobileGallery);
   return (
     <main className="website-case" data-project={project.id} aria-labelledby="website-case-title">
       <section className="website-case-hero">
@@ -47,7 +56,21 @@ export function WebsiteCasePage({ project }) {
             <p>{project.role}</p>
           </div>
         </div>
-        <WebsiteCaseGallery images={project.gallery} />
+        {showSlider ? <WebsiteCaseGallery images={project.gallery} /> : (
+          <ul className="website-case-gallery" aria-label="Экраны и материалы проекта">
+            {project.gallery.map(image => (
+              <li className="website-case-gallery-card" key={image.file}>
+                <div className="website-case-gallery-artwork">
+                  <img src={`/assets/${image.file}`} alt={image.alt}
+                    width={image.width} height={image.height} loading="lazy" decoding="async" />
+                  {image.screen && <div className="dana-screen-plane" aria-hidden="true">
+                    <img src={image.screen} alt="" loading="lazy" decoding="async" />
+                  </div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </main>
   );

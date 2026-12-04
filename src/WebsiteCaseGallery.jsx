@@ -3,6 +3,8 @@ import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
 import "./website-case-gallery.css";
 
+const previewSrc = image => `/assets/${image.preview ?? image.file}`;
+
 export function WebsiteCaseGallery({ images }) {
   const slidesId = useId();
   const [active, setActive] = useState(0);
@@ -57,7 +59,7 @@ export function WebsiteCaseGallery({ images }) {
   }
 
   return (
-    <section className="website-case-gallery" aria-label="Экраны проекта" aria-roledescription="карусель">
+    <section className="website-case-slider" aria-label="Экраны проекта" aria-roledescription="карусель">
       <div className="website-case-gallery-heading">
         <h2>Экраны проекта</h2>
         <span aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
@@ -69,11 +71,11 @@ export function WebsiteCaseGallery({ images }) {
           {images.map((image, index) => (
             <div className="website-case-gallery-slide" key={image.file} role="group" aria-roledescription="слайд"
               aria-label={`${index + 1} из ${images.length}`} aria-hidden={active !== index}>
-              <div className="website-case-gallery-artwork" style={{ "--gallery-image-ratio": image.width / image.height }}>
-                <img src={`/assets/${image.file}`} alt={image.alt} width={image.width} height={image.height}
+              <div className="website-case-gallery-slide-artwork" style={{ "--gallery-image-ratio": image.width / image.height }}>
+                <img src={previewSrc(image)} alt={image.alt} width={image.width} height={image.height}
                   loading="lazy" decoding="async" draggable={false} />
                 {image.screen && <div className="dana-screen-plane" aria-hidden="true">
-                  <img src={image.screen} alt="" loading="lazy" decoding="async" draggable={false} />
+                  <img src={image.previewScreen ?? image.screen} alt="" loading="lazy" decoding="async" draggable={false} />
                 </div>}
               </div>
             </div>
@@ -88,7 +90,7 @@ export function WebsiteCaseGallery({ images }) {
             <button type="button" className="website-case-gallery-thumb" key={image.file} aria-controls={slidesId}
               aria-label={`Слайд ${index + 1}: ${image.alt}`} aria-current={active === index ? "true" : undefined}
               onClick={() => setActive(index)}>
-              <img src={image.screen ?? `/assets/${image.file}`} alt="" loading="lazy" decoding="async" draggable={false} />
+              <img src={image.previewScreen ?? image.screen ?? previewSrc(image)} alt="" loading="lazy" decoding="async" draggable={false} />
             </button>
           ))}
         </div>

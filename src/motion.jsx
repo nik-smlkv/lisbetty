@@ -225,7 +225,7 @@ const revealSelector = [
   ".hero-kicker", ".intro-heading", ".hero .summary", ".hero-action", ".portfolio-heading",
   ".project-card", ".case-intro", ".case-scenario-intro", ".case-chapter-heading",
   ".case-content > .case-rich", ".case-content > .case-figure", ".case-section > h3",
-  ".case-process-step", ".case-result > .case-rich", ".case-next-project-copy",
+  ".case-process-step", ".website-case-gallery-card", ".case-result > .case-rich", ".case-next-project-copy",
 ].join(",");
 
 /** Motion only runs in response to visibility, scrolling, and the user's own input. */
@@ -250,7 +250,7 @@ export function useMotionSystem(routeKey) {
           if (element.dataset.motionRevealed === "true" || !element.animate) return;
           element.dataset.motionRevealed = "true";
           const isResult = element.closest(".case-result, .case-outcome");
-          const siblings = element.matches(".case-process-step") ? [...element.parentElement.children] : [];
+          const siblings = element.matches(".case-process-step, .website-case-gallery-card") ? [...element.parentElement.children] : [];
           const delay = Math.max(0, siblings.indexOf(element)) * 65;
           const animation = element.animate([
             { opacity: 0.3, translate: `0 ${isResult ? 18 : 14}px` },
