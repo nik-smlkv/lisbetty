@@ -133,15 +133,7 @@ export function HomeHeader({ currentPage = "home" }) {
               <a href={sitePath("/cv")} aria-current={currentPage === "cv" ? "page" : undefined} onClick={closeFromLink}>CV</a>
               <a href={sitePath(currentPage === "case" ? "#contacts" : currentPage === "cv" ? "/cv#contacts" : "/#contacts")} onClick={closeFromLink}>Контакты</a>
               <div className="home-menu-meta">
-                <div className="home-menu-location">
-                  <span>Минск, Беларусь</span>
-                  <a className="home-menu-track" href={SPOTIFY} target="_blank" rel="noopener noreferrer"
-                    title="Djo — End of Beginning" aria-label="Djo — End of Beginning, открыть в Spotify"
-                    onClick={closeFromLink}>
-                    <SpotifyLogoIcon size={17} weight="fill" aria-hidden="true" />
-                    <span>Djo<span className="home-menu-track-full"> — End of Beginning</span></span>
-                  </a>
-                </div>
+                <span className="home-menu-location">Минск, Беларусь</span>
                 <div className="home-menu-contacts">
                   <a href={`mailto:${EMAIL}`} onClick={closeFromLink}>{EMAIL}</a>
                   {contactRows.map(({ label, value, href }) => (
@@ -150,6 +142,12 @@ export function HomeHeader({ currentPage = "home" }) {
                     </a>
                   ))}
                 </div>
+                <a className="home-menu-track" href={SPOTIFY} target="_blank" rel="noopener noreferrer"
+                  title="Djo — End of Beginning" aria-label="Djo — End of Beginning, открыть в Spotify"
+                  onClick={closeFromLink}>
+                  <SpotifyLogoIcon size={17} weight="fill" aria-hidden="true" />
+                  <span>Djo<span className="home-menu-track-full"> — End of Beginning</span></span>
+                </a>
               </div>
             </nav>
           </div>

@@ -133,10 +133,9 @@
 .home-shell .home-menu a:hover { background: rgb(17 17 17 / 6%); }
 .home-shell .home-menu-track { position: relative; margin-left: 14px; color: var(--home-muted, #72736e); }
 .home-shell .home-menu-track-full { display: none; }
-.home-shell .home-menu-meta,
-.home-shell .home-menu-location { display: contents; }
+.home-shell .home-menu-meta { display: contents; }
 .home-shell .home-menu .home-menu-mobile-home,
-.home-shell .home-menu-location > span,
+.home-shell .home-menu-location,
 .home-shell .home-menu-contacts { display: none; }
 .home-shell .home-header[data-inline-menu="true"] .home-header-inner { align-items: center; }
 .home-shell .home-header[data-inline-menu="true"] .home-header-actions { gap: 64px; }
@@ -275,12 +274,11 @@
   .home-shell .home-header[data-mobile-menu-open="true"] .home-brand {
     position: relative;
     z-index: 2;
-    color: #242a23;
+    color: var(--home-ink, #111111);
   }
   .home-shell .home-header[data-mobile-menu-open="true"] .home-menu-toggle {
-    color: #242a23;
-    background: #e6eadf;
-    border-color: #bac3b4;
+    color: var(--home-ink, #111111);
+    background: var(--home-paper, #f4f4f2);
   }
   .home-shell .home-menu {
     position: fixed;
@@ -294,8 +292,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: #e6eadf;
-    color: #242a23;
+    background: var(--home-paper, #f4f4f2);
+    color: var(--home-ink, #111111);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
@@ -324,23 +322,24 @@
   .home-shell .home-menu-meta {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
-    gap: 12px;
+    column-gap: 12px;
     margin-top: auto;
     padding-top: 40px;
     font-size: clamp(12px, 3.5vw, 16px);
     line-height: 1.35;
   }
-  .home-shell .home-menu-location,
+  .home-shell .home-menu-location {
+    display: block;
+    align-self: end;
+    padding-bottom: 6px;
+    color: var(--home-muted, #72736e);
+  }
   .home-shell .home-menu-contacts {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding-top: 12px;
-    border-top: 1px solid #bac3b4;
+    align-items: flex-end;
+    text-align: right;
   }
-  .home-shell .home-menu-location { justify-content: flex-end; color: #4c594a; }
-  .home-shell .home-menu-location > span { display: block; }
-  .home-shell .home-menu-contacts { align-items: flex-end; text-align: right; }
   .home-shell .home-menu-meta a {
     min-height: 32px;
     padding: 4px 0;
@@ -348,6 +347,8 @@
     font-size: inherit;
   }
   .home-shell .home-menu .home-menu-track {
+    grid-column: 2;
+    justify-self: end;
     margin-left: 0;
     gap: 5px;
     color: inherit;
