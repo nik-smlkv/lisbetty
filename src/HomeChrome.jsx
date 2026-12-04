@@ -18,11 +18,13 @@ export function HomeHeader({ currentPage = "home" }) {
   const [desktop, setDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 801px)").matches);
   const [overDarkHero, setOverDarkHero] = useState(false);
   const header = useRef(null);
+  const menuDialog = useRef(null);
   const actions = useRef(null);
   const toggle = useRef(null);
   const navigation = useRef(null);
   const inlineMenu = desktop && !scrolled;
   const menuVisible = inlineMenu || menuOpen;
+  const mobileMenuOpen = !desktop && menuOpen;
   const wasInline = useRef(inlineMenu);
 
   useEffect(() => {
@@ -67,7 +69,8 @@ export function HomeHeader({ currentPage = "home" }) {
   useEffect(() => {
     if (!menuOpen || inlineMenu) return;
     const onPointerDown = event => {
-      if (actions.current?.contains(event.target)) return;
+      const container = mobileMenuOpen ? menuDialog.current : actions.current;
+      if (container?.contains(event.target)) return;
       const target = event.target instanceof Element ? event.target : null;
       const clickedControl = target?.closest("a, button, input, select, textarea, summary, [tabindex]");
       const focusWasInMenu = actions.current?.contains(document.activeElement);
@@ -75,6 +78,17 @@ export function HomeHeader({ currentPage = "home" }) {
       if (focusWasInMenu && !clickedControl) toggle.current?.focus({ preventScroll: true });
     };
     const onKeyDown = event => {
+      if (event.key === "Tab" && mobileMenuOpen) {
+        const links = menuDialog.current?.querySelectorAll(".home-brand, .home-menu-toggle, .home-menu a");
+        const first = links?.[0];
+        const last = links?.[links.length - 1];
+        const active = document.activeElement;
+        const atEdge = event.shiftKey ? active === first : active === last;
+        if (first && last && (atEdge || !menuDialog.current.contains(active))) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
       if (event.key !== "Escape") return;
       event.preventDefault();
       setMenuOpen(false);
@@ -86,7 +100,7 @@ export function HomeHeader({ currentPage = "home" }) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [menuOpen, inlineMenu]);
+  }, [menuOpen, inlineMenu, mobileMenuOpen]);
 
   const closeFromLink = event => {
     setMenuOpen(false);
@@ -96,10 +110,12 @@ export function HomeHeader({ currentPage = "home" }) {
   };
 
   return (
-    <header ref={header} className="home-header" id="top" data-over-dark-hero={overDarkHero} data-scrolled={scrolled} data-inline-menu={inlineMenu}>
+    <header ref={header} className="home-header" id="top" data-over-dark-hero={overDarkHero} data-scrolled={scrolled}
+      data-inline-menu={inlineMenu} data-mobile-menu-open={mobileMenuOpen}>
       <div className="home-header-fixed">
-        <div className="home-header-inner home-width">
-          <a className="home-brand" href={sitePath("/#top")} aria-label="Елизавета Грибовская — начало страницы">
+        <div className="home-header-inner home-width" ref={menuDialog} role={mobileMenuOpen ? "dialog" : undefined}
+          aria-modal={mobileMenuOpen || undefined} aria-label={mobileMenuOpen ? "Меню сайта" : undefined}>
+          <a className="home-brand" href={sitePath("/#top")} aria-label="Елизавета Грибовская — начало страницы" onClick={closeFromLink}>
             <span>Elizaveta</span><span>Gribovskaya</span>
           </a>
           <div className="home-header-actions" ref={actions} data-menu-open={menuOpen}>
@@ -112,15 +128,29 @@ export function HomeHeader({ currentPage = "home" }) {
             </button>
             <nav className="home-menu" id="home-navigation" ref={navigation} aria-label="Основная навигация"
               data-open={menuVisible} aria-hidden={!menuVisible} inert={!menuVisible}>
+              <a className="home-menu-mobile-home" href={sitePath("/#top")} onClick={closeFromLink}>Главная</a>
               <a href={sitePath("/#portfolio")} onClick={closeFromLink}>Портфолио</a>
               <a href={sitePath("/cv")} aria-current={currentPage === "cv" ? "page" : undefined} onClick={closeFromLink}>CV</a>
               <a href={sitePath(currentPage === "case" ? "#contacts" : currentPage === "cv" ? "/cv#contacts" : "/#contacts")} onClick={closeFromLink}>Контакты</a>
-              <a className="home-menu-track" href={SPOTIFY} target="_blank" rel="noopener noreferrer"
-                title="Djo — End of Beginning" aria-label="Djo — End of Beginning, открыть в Spotify"
-                onClick={closeFromLink}>
-                <SpotifyLogoIcon size={17} weight="fill" aria-hidden="true" />
-                <span>Djo<span className="home-menu-track-full"> — End of Beginning</span></span>
-              </a>
+              <div className="home-menu-meta">
+                <div className="home-menu-location">
+                  <span>Минск, Беларусь</span>
+                  <a className="home-menu-track" href={SPOTIFY} target="_blank" rel="noopener noreferrer"
+                    title="Djo — End of Beginning" aria-label="Djo — End of Beginning, открыть в Spotify"
+                    onClick={closeFromLink}>
+                    <SpotifyLogoIcon size={17} weight="fill" aria-hidden="true" />
+                    <span>Djo<span className="home-menu-track-full"> — End of Beginning</span></span>
+                  </a>
+                </div>
+                <div className="home-menu-contacts">
+                  <a href={`mailto:${EMAIL}`} onClick={closeFromLink}>{EMAIL}</a>
+                  {contactRows.map(({ label, value, href }) => (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" onClick={closeFromLink}>
+                      {label === "Telegram" ? value : label}<ArrowUpRightIcon size={13} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </nav>
           </div>
         </div>
