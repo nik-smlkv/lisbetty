@@ -247,20 +247,6 @@ a { color: inherit; text-decoration: none; }
   mix-blend-mode: multiply;
 }
 .project-pro .project-artwork { overflow: hidden; border-radius: 11% / 5.5%; }
-.project-smart .project-artwork { aspect-ratio: 1320 / 2680; }
-.project-smart .project-artwork img, .project-smart .project-artwork video {
-  inset: 1.2% 2.5%;
-  width: 95%;
-  height: 97.6%;
-  border-radius: 13% / 6%;
-}
-.project-smart .project-artwork::after {
-  position: absolute;
-  inset: 0;
-  background: url("/assets/phone-bezel.webp") center / 100% 100% no-repeat;
-  content: "";
-  pointer-events: none;
-}
 .project-cryptify .project-media { background: #111111; }
 .project-sopen .project-media { background: #eceae6; }
 .project-dana .project-media { background: #e9e9e9; }

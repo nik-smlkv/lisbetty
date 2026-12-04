@@ -32,7 +32,7 @@ const contactLinks = [telegram, linkedin];
 const projects = [
   { id: "smart", title: "Smart Home", path: "3f3b5d7501c380cea584f89233cc18af", href: SMART_HOME_PATH, phone: true, motion: true,
     category: "PropTech · Mobile", description: "Приложение для жителей ЖК: домофон, камеры, платежи и обращения в управляющую компанию", number: "01",
-    poster: "/cases/smart-home/widget-delete-poster.webp", gif: "/cases/smart-home/widget-delete.gif" },
+    poster: "/assets/smart-home-preview.webp", gif: "/assets/smart-home-preview.gif" },
   { id: "pro", title: "Про", path: "3b2b5d7501c380a0b5e3ca7492eef517", href: PRO_PATH, phone: true, motion: true, gif: "/assets/pro-motion.gif",
     category: "Проверка продукции · Mobile", description: "Приложение для мастеров и снабженцев: проверка изделий и заводских упаковок по штрихкоду", number: "02" },
   { id: "ifcc", title: "МФКЦ", href: "/cases/ifcc", poster: "/assets/ifcc-cover.png",
@@ -291,7 +291,7 @@ function ProjectCard({ project }) {
       onPointerEnter={startPreview} onPointerLeave={stopPreview}>
       <div className={phone ? "project-media phone-media" : "project-media"}>
         <div className={`project-artwork${playing ? " is-preview-playing" : ""}${gif && playing ? " is-gif-playing" : ""}`}>
-          <div className={id === "smart" ? "smart-phone-screen" : "project-screen"}>
+          <div className="project-screen">
           <img className="project-poster" src={poster || `/assets/${id}-card.webp`} alt="" loading="lazy" decoding="async" />
           {id === "dana" && <div className="dana-screen-plane"><img src="/assets/dana-screen.png" alt="" loading="lazy" /></div>}
           {gifUrl ? <img key={gifUrl} className={`project-gif${playing ? " is-playing" : ""}`} src={gifUrl} alt="" aria-hidden="true"

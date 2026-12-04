@@ -154,37 +154,7 @@ html[data-motion="reduced"] .home-shell .home-transcript-reveal { transition: no
   .home-shell .home-transcript-reveal { transition: none; transform: none; }
 }
 
-/* Smart Home: keep the device and its screen in one proportional viewport. */
-.home-shell .project-smart .project-media {
-  background: #f6f6f6;
-}
-.home-shell .project-smart .project-artwork {
-  overflow: hidden;
-  border-radius: 16% / 8%;
-  aspect-ratio: 1320 / 2680;
-  width: auto;
-  height: 85.8%;
-  inset: 7.1% auto auto 50%;
-}
-.home-shell .project-smart .project-artwork :is(img, video) {
-  inset: -2.3% auto auto 50%;
-  width: auto;
-  max-width: none;
-  height: 104.7%;
-  translate: -50% 0;
-  object-fit: contain;
-  border-radius: 0;
-}
-.home-shell .project-smart .smart-phone-screen {
-  position: absolute;
-  inset: 2% 4.5%;
-  overflow: hidden;
-  border-radius: 14% / 6.5%;
-}
-.home-shell .project-smart .smart-phone-screen :is(img, video) {
-  top: -2.3%;
-  height: 104.7%;
-}
+.home-shell .project-smart .project-artwork { aspect-ratio: 600 / 1223; }
 
 .home-shell .project-card:is(.project-smart, .project-pro) .project-media {
   background: var(--home-status-fill);
