@@ -2,6 +2,7 @@ import { sitePath } from "./site-path.js";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/csr/ArrowDown";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
+import { WebsiteCaseGallery } from "./WebsiteCaseGallery.jsx";
 import "./website-case.css";
 
 export function WebsiteCasePage({ project }) {
@@ -46,19 +47,7 @@ export function WebsiteCasePage({ project }) {
             <p>{project.role}</p>
           </div>
         </div>
-        <ul className="website-case-gallery" aria-label="Экраны и материалы проекта">
-          {project.gallery.map(image => (
-            <li className="website-case-gallery-card" key={image.file}>
-              <div className="website-case-gallery-artwork">
-                <img src={"/assets/" + image.file} alt={image.alt}
-                  width={image.width} height={image.height} loading="lazy" decoding="async" />
-                {image.screen && <div className="dana-screen-plane" aria-hidden="true">
-                  <img src={image.screen} alt="" loading="lazy" decoding="async" />
-                </div>}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <WebsiteCaseGallery images={project.gallery} />
       </section>
     </main>
   );
