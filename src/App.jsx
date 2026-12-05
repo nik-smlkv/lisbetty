@@ -172,7 +172,7 @@ function Hero({ headlineActive = true }) {
       </div>
       <div className="home-introduction">
         <div className="home-positioning">
-          <p className="home-description">Продуктовый дизайнер с 5+&nbsp;годами в дизайне, 1+&nbsp;год из них — в продукте. Специализируюсь на Web- и Mobile-продуктах в сфере PropTech (Real Estate), есть пет-проект в Fintech. Проектирую фичи end-to-end, активно использую AI-инструменты для ускорения процессов и улучшаю ключевые метрики через гипотезы и быстрые итерации.</p>
+          <p className="home-description">Продуктовый дизайнер с 5+&nbsp;годами в дизайне интерфейсов, 1+&nbsp;год из них — в продукте. Специализируюсь на Web- и Mobile-продуктах в сфере PropTech (Real Estate), есть пет-проект в Fintech. Проектирую фичи end-to-end, активно использую AI-инструменты для ускорения процессов и улучшаю ключевые метрики через гипотезы и быстрые итерации.</p>
         </div>
         <div className="home-personal">
           <VideoGreeting />
