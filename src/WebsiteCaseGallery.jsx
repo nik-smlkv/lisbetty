@@ -47,6 +47,7 @@ export function WebsiteCaseGallery({ images }) {
   }
 
   function onKeyDown(event) {
+    if (gesture.current) return;
     switch (event.key) {
       case "ArrowLeft": move(-1); break;
       case "ArrowRight": move(1); break;
@@ -59,32 +60,44 @@ export function WebsiteCaseGallery({ images }) {
 
   function startSwipe(event) {
     if (!event.isPrimary || event.button !== 0) return;
-    gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp };
+    gesture.current = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      lastX: event.clientX, lastTime: event.timeStamp, velocity: 0,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function dragSwipe(event) {
     const start = gesture.current;
     if (start?.id !== event.pointerId) return;
-    const x = event.clientX - start.x;
-    const y = event.clientY - start.y;
+    const x = Math.abs(event.clientX - start.x);
+    const y = Math.abs(event.clientY - start.y);
 
     if (!start.axis) {
-      if (Math.max(Math.abs(x), Math.abs(y)) < 6) return;
-      start.axis = Math.abs(x) > Math.abs(y) ? "horizontal" : "vertical";
-      if (start.axis === "horizontal") {
-        const viewport = event.currentTarget.getBoundingClientRect();
-        const activeSlot = track.current.children[bufferedSlides];
-        const center = activeSlot.getBoundingClientRect();
-        start.offset = center.left + center.width / 2 - (viewport.left + viewport.width / 2);
-        start.limit = activeSlot.nextElementSibling.offsetLeft - activeSlot.offsetLeft;
-        track.current.dataset.dragging = "";
+      if (Math.max(x, y) < 6) return;
+      if (y > x * 1.25) {
+        start.axis = "vertical";
+        return;
       }
+      if (x < y * 1.1) return;
+      start.axis = "horizontal";
+      const viewport = event.currentTarget.getBoundingClientRect();
+      const activeSlot = track.current.children[bufferedSlides];
+      const center = activeSlot.getBoundingClientRect();
+      start.offset = center.left + (center.width - viewport.width) / 2 - viewport.left;
+      start.step = activeSlot.nextElementSibling.getBoundingClientRect().left - center.left;
+      track.current.dataset.dragging = "";
     }
 
     if (start.axis === "horizontal") {
-      const offset = Math.max(-start.limit, Math.min(start.limit, start.offset + x));
-      track.current.style.setProperty("--gallery-drag", `${offset}px`);
+      const distance = event.clientX - start.x;
+      const offset = Math.max(-start.step, Math.min(start.step, start.offset + distance));
+      track.current.style.transform = `translate3d(calc(-1 * var(--gallery-position) * var(--gallery-step) + ${offset}px), 0, 0)`;
+      if (event.clientX !== start.lastX) {
+        start.velocity = (event.clientX - start.lastX) / Math.max(1, event.timeStamp - start.lastTime);
+        start.lastX = event.clientX;
+        start.lastTime = event.timeStamp;
+      }
     }
   }
 
@@ -96,17 +109,18 @@ export function WebsiteCaseGallery({ images }) {
       // Commit the last dragged position before restoring the snap transition.
       track.current.getBoundingClientRect();
       delete track.current.dataset.dragging;
-      track.current.style.removeProperty("--gallery-drag");
+      track.current.style.removeProperty("transform");
     }
     if (event.type !== "pointerup" || start.axis === "vertical") return;
 
     const x = event.clientX - start.x;
     const y = event.clientY - start.y;
     if (!start.axis && Math.abs(x) <= Math.abs(y)) return;
-    const distance = Math.abs(x);
-    const speed = distance / Math.max(1, event.timeStamp - start.time);
-    const threshold = Math.min(52, event.currentTarget.clientWidth * .14);
-    if (distance >= threshold || (distance >= 18 && speed > .35)) move(x < 0 ? 1 : -1);
+    const distance = x + (start.offset ?? 0);
+    const threshold = Math.min(38, (start.step ?? event.currentTarget.clientWidth) * .14);
+    const flick = Math.abs(x) >= 14 && event.timeStamp - start.lastTime < 90
+      && Math.sign(x) * start.velocity > .25;
+    if (Math.abs(distance) >= threshold || flick) move((flick ? x : distance) < 0 ? 1 : -1);
   }
 
   return (

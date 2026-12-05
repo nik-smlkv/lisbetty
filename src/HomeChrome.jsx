@@ -202,7 +202,7 @@ const contactRows = [
   { label: "LinkedIn", value: "Elizaveta Gribovskaya", href: "https://www.linkedin.com/in/elizaveta-gribovskaya-a89780232/" },
 ];
 const menuContactRows = [
-  ...contactRows.map(({ label, href }) => ({ label: label === "Telegram" ? "Телеграм" : label, href })),
+  ...contactRows,
   { label: "Instagram", href: "https://www.instagram.com/lisbettty/" },
 ];
 

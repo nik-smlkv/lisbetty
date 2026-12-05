@@ -54,7 +54,7 @@
 }
 .home-shell .home-status {
   font-size: 16px;
-  padding: 12px 17px;
+  padding: 12px 19px;
   color: var(--home-ink, #111111);
   background: var(--home-status-fill, rgb(234 234 231 / 82%));
   -webkit-backdrop-filter: blur(14px);
@@ -262,7 +262,7 @@
   .home-shell .home-header-inner { gap: 12px; }
   .home-shell .home-header .home-header-inner .home-brand { font-size: 15px; padding-block: 9px; }
   .home-shell .home-header-actions { gap: 7px; font-size: 11px; }
-  .home-shell .home-status { min-height: 40px; padding: 10px 12px; gap: 7px; }
+  .home-shell .home-status { min-height: 40px; padding: 10px 14px; gap: 7px; }
   .home-shell .home-menu-toggle { min-height: 40px; min-width: 78px; padding: 10px 12px; gap: 8px; font-size: 15px; }
   html:has(.home-header[data-mobile-menu-open="true"]) { overflow: hidden; }
   .home-shell .home-header[data-mobile-menu-open="true"][data-scrolled] .home-header-fixed {
@@ -362,7 +362,7 @@
 }
 @media (max-width: 500px) {
   .home-shell .home-header-inner { gap: 8px; }
-  .home-shell .home-status { gap: 5px; padding-inline: 9px; }
+  .home-shell .home-status { gap: 5px; padding-inline: 11px; }
   .home-shell .home-menu-toggle { min-width: 70px; padding-inline: 10px; }
   .home-shell .home-contact-title { font-size: clamp(39px, 11.2vw, 56px); letter-spacing: -.065em; }
   .home-shell .home-contact-intro { display: block; }

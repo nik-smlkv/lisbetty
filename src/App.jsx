@@ -467,7 +467,7 @@ export function App() {
           <div className="home-content">
             <HomeHeader currentPage="case" />
             <div id="main-content" tabIndex={-1}>
-              {websiteCase ? <WebsiteCasePage project={websiteCase} nextProject={nextProject} /> : isCryptifyPage ? <CryptifyPage /> : isProPage ? <ProPage /> : <SmartHomePage scenario={scenario} />}
+              {websiteCase ? <WebsiteCasePage project={websiteCase} nextProjectCard={<ProjectCard project={nextProject} />} /> : isCryptifyPage ? <CryptifyPage /> : isProPage ? <ProPage /> : <SmartHomePage scenario={scenario} />}
               <CaseBackToTop />
             </div>
             <HomeContacts />

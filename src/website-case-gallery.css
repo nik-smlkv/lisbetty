@@ -18,8 +18,9 @@
 .website-case-gallery-track {
   position: absolute;
   inset: 0;
-  transform: translateX(calc(-1 * var(--gallery-position) * var(--gallery-step) + var(--gallery-drag, 0px)));
+  transform: translate3d(calc(-1 * var(--gallery-position) * var(--gallery-step)), 0, 0);
   transition: transform var(--gallery-duration) var(--gallery-ease);
+  pointer-events: none;
 }
 
 .website-case-gallery-track[data-dragging] { transition: none; }
@@ -50,6 +51,7 @@
 @media (prefers-reduced-motion: reduce) {
   .website-case-gallery-viewport { --gallery-duration: 0ms; }
 }
+html[data-motion="reduced"] .website-case-gallery-viewport { --gallery-duration: 0ms; }
 
 .website-case-gallery-slide-artwork > img {
   position: absolute;

@@ -43,7 +43,7 @@
 .home-shell .home-title-line { white-space: nowrap; }
 .home-shell .home-hero-meta {
   display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px;
-  margin-top: 8px; font-size: 18px; line-height: 1.35; color: var(--home-muted);
+  margin-top: 8px; font-size: 16px; line-height: 1.35; color: var(--home-muted);
 }
 .home-shell .home-hero-email {
   display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
@@ -111,14 +111,14 @@
   .home-shell { --home-title-size: clamp(56px, min(9.5vw, 17svh), 204px); }
   .home-shell .home-hero { top: auto; padding-block: clamp(24px, 5svh, 64px) clamp(28px, 6svh, 72px); }
   .home-shell .home-selection-frame.home-title-frame { display: block; width: 100%; padding: .06em clamp(12px, 2vw, 32px) .1em; }
-  .home-shell .home-hero-meta { flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 4px; font-size: 13px; }
+  .home-shell .home-hero-meta { flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 4px; font-size: 11px; }
   .home-shell .home-hero-region { min-height: 0; white-space: nowrap; }
   .home-shell .home-introduction { margin-top: clamp(20px, 5svh, 56px); }
   .home-shell .home-description { font-size: clamp(16px, calc(1vw + 7px), 22px); }
 }
 @media (1024px <= width < 1500px) {
   .home-shell { --home-title-size: clamp(56px, min(10.75vw, 19svh), 204px); }
-  .home-shell .home-hero-meta { font-size: 18px; }
+  .home-shell .home-hero-meta { font-size: 16px; }
 }
 @media (max-width: 700px) {
   .home-shell { --home-title-size: clamp(48px, 17.5vw, 100px); }
@@ -126,7 +126,7 @@
   .home-shell .home-hero { justify-content: flex-start; padding-block: clamp(24px, 5svh, 44px) 112px; }
   .home-shell .home-title { line-height: 1.02; }
   .home-shell .home-title-frame .home-selection-size { top: calc(100% + 4px); bottom: auto; }
-  .home-shell .home-hero-meta { margin-top: 16px; font-size: 16px; }
+  .home-shell .home-hero-meta { margin-top: 16px; font-size: 14px; }
   .home-shell .home-introduction { display: flex; flex-direction: column; gap: clamp(20px, 4svh, 32px); margin-top: clamp(12px, 2.5svh, 24px); }
   .home-shell .home-description { font-size: 18px; line-height: 1.35; }
   .home-shell .home-personal { width: 100%; justify-content: center; padding: 0; }

@@ -14,7 +14,7 @@ function subscribeToGallerySize(listener) {
   return () => mobileGallery.removeEventListener("change", listener);
 }
 
-export function WebsiteCasePage({ project, nextProject }) {
+export function WebsiteCasePage({ project, nextProjectCard }) {
   const showSlider = useSyncExternalStore(subscribeToGallerySize, isMobileGallery);
   return (
     <main className="website-case" data-project={project.id} aria-labelledby="website-case-title">
@@ -31,9 +31,6 @@ export function WebsiteCasePage({ project, nextProject }) {
           </div>
           <div className="website-case-meta">
             <p>{project.summary}</p>
-            <a href="#website-case-about" className="website-case-scroll" aria-label="О проекте">
-              <ArrowDownIcon size={22} aria-hidden="true" />
-            </a>
             <div className="website-case-company">
               {project.logo ? (
                 <img className="website-case-logo" src={project.logo} alt={project.title} width={project.logoWidth ?? 74} height={project.logoHeight ?? 44} />
@@ -44,6 +41,9 @@ export function WebsiteCasePage({ project, nextProject }) {
             </div>
           </div>
         </div>
+        <a href="#website-case-about" className="website-case-scroll" aria-label="О проекте">
+          <ArrowDownIcon size={22} aria-hidden="true" />
+        </a>
       </section>
 
       <section className="website-case-about page-width" id="website-case-about" aria-labelledby="website-case-about-title">
@@ -73,15 +73,10 @@ export function WebsiteCasePage({ project, nextProject }) {
           </ul>
         )}
       </section>
-      {showSlider && nextProject && (
+      {showSlider && nextProjectCard && (
         <section className="website-case-next page-width" aria-label="Следующий проект">
-          <a className="case-next-project" href={sitePath(nextProject.href)}>
-            <span className="case-next-project-label">Следующий проект <ArrowRightIcon size={20} aria-hidden="true" /></span>
-            <span className="case-next-project-card">
-              <img src={nextProject.poster} alt="" loading="lazy" decoding="async" />
-              <span className="case-next-project-copy"><strong>{nextProject.title}</strong></span>
-            </span>
-          </a>
+          <p className="case-next-project-label">Следующий проект <ArrowRightIcon size={20} aria-hidden="true" /></p>
+          {nextProjectCard}
         </section>
       )}
     </main>
