@@ -58,16 +58,82 @@
 .home-shell .home-introduction { margin-top: clamp(64px, calc(4vw + 24px), 96px); }
 .home-shell .home-description { max-width: 680px; margin: 0; font-size: 24px; line-height: 1.45; letter-spacing: -.015em; color: var(--home-ink); }
 .home-shell .home-personal { display: flex; justify-content: flex-end; padding-top: 5px; }
-.home-shell .home-portrait { width: clamp(152px, 14.5vw, 204px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--home-surface); }
-.home-shell .home-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
-.home-shell .home-video-message { display: flex; flex-direction: column; align-items: flex-end; width: 250px; max-width: 100%; }
+.home-shell .home-video-message { --home-portrait-size: clamp(152px, 14.5vw, 204px); }
+.home-shell .home-portrait { position: relative; width: var(--home-portrait-size); aspect-ratio: 1; }
+.home-shell .home-video-player { position: absolute; inset: 0; clip-path: circle(); background: var(--home-surface); }
+.home-shell .home-video-player :is(video, .home-video-poster) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-shell .home-video-player[data-floating="true"] {
+  position: fixed;
+  z-index: 60;
+  inset: calc(var(--home-header-height) + 8px) max(var(--site-gutter), (100% - var(--site-max-width)) / 2) auto auto;
+  width: var(--home-portrait-size);
+  aspect-ratio: 1;
+}
+.home-shell .home-video-floating-time {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(17 17 17 / 65%);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@property --video-progress {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.home-shell .home-video-progress {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  opacity: 0;
+  pointer-events: none;
+}
+.home-shell .home-video-progress[data-active="true"] { opacity: 1; }
+.home-shell .home-video-progress::before,
+.home-shell .home-video-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.home-shell .home-video-progress::before {
+  background: conic-gradient(#fff var(--video-progress), rgb(255 255 255 / 28%) 0);
+}
+.home-shell .home-video-progress::after {
+  background: conic-gradient(transparent 65%, #fff);
+  opacity: 0;
+}
+.home-shell .home-video-progress[data-buffering="true"]::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .home-shell .home-video-progress {
+    transition: opacity 180ms ease, --video-progress 240ms linear;
+  }
+  html:not([data-motion="reduced"]) .home-shell .home-video-progress[data-start="true"] { transition-property: opacity; }
+  html:not([data-motion="reduced"]) .home-shell .home-video-progress::after { transition: opacity 200ms ease; }
+  html:not([data-motion="reduced"]) .home-shell .home-video-progress[data-active="true"]::after { animation: home-video-buffer 1100ms linear infinite; }
+  html:not([data-motion="reduced"]) .home-shell .home-video-progress[data-buffering="true"]::after { transition-delay: 150ms; }
+}
+@keyframes home-video-buffer { to { rotate: 1turn; } }
+.home-shell .home-video-play { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: transparent; cursor: pointer; }
+.home-shell .home-video-play svg { box-sizing: content-box; padding: 12px; border-radius: 50%; background: rgb(17 17 17 / 62%); }
+.home-shell .home-video-play[data-playing="true"]:not(:hover, :focus-visible) svg { opacity: 0; }
+.home-shell .home-video-play:focus-visible { outline-offset: -4px; }
+.home-shell .home-video-message { display: flex; flex-direction: column; align-items: flex-end; width: min(100%, 440px); }
 .home-shell .home-video-controls { display: flex; align-items: center; justify-content: space-between; width: clamp(152px, 14.5vw, 204px); margin-top: 4px; margin-left: auto; }
 .home-shell .home-video-side { width: 100%; }
 .home-shell .home-video-duration { color: var(--home-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .home-shell .home-transcript-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--home-surface); color: var(--home-ink); cursor: pointer; transition: background 160ms ease; }
 .home-shell .home-transcript-toggle:is(:hover, [aria-expanded="true"]) { background: #dedfd8; }
-.home-shell .home-video-transcript { width: 100%; margin-top: 10px; padding: 16px; border-radius: 20px 4px 20px 20px; background: var(--home-surface); font-size: 16px; line-height: 1.45; }
+.home-shell .home-video-transcript { width: 100%; margin-top: 10px; padding: 16px; border-radius: 20px 4px 20px 20px; background: var(--home-surface); font-size: 14px; line-height: 1.45; }
 .home-shell .home-video-transcript p { margin: 0; }
+.home-shell .home-video-transcript p + p { margin-top: .75em; }
 .home-shell .home-transcript-reveal { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: top right; transition: grid-template-rows 420ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease, transform 420ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 420ms; }
 .home-shell .home-transcript-clip { min-height: 0; overflow: hidden; }
 .home-shell .home-video-side[data-expanded="true"] .home-transcript-reveal { grid-template-rows: 1fr; visibility: visible; opacity: 1; transform: none; transition-delay: 0s, 60ms, 0s, 0s; }
@@ -100,12 +166,11 @@
   .home-shell .project-sopen .project-artwork :is(img, video) { object-position: center top; }
   .home-shell .project-cryptify .project-artwork img { object-fit: contain; }
   .home-shell .home-introduction { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 38vw, 500px); gap: clamp(32px, 4vw, 72px); align-items: start; }
-  .home-shell .home-video-message { display: grid; grid-template-columns: minmax(0, 1fr) clamp(152px, 14.5vw, 204px); gap: 20px; width: 100%; align-items: center; }
+  .home-shell .home-video-message { display: grid; grid-template-columns: minmax(0, 1fr) clamp(152px, 14.5vw, 204px); column-gap: 20px; width: 100%; align-items: center; }
   .home-shell .home-portrait { grid-column: 2; grid-row: 1; align-self: start; }
-  .home-shell .home-video-side { grid-column: 1; grid-row: 1; min-width: 0; min-height: clamp(152px, 14.5vw, 204px); display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 12px; align-items: center; }
-  .home-shell .home-video-controls { grid-column: 2; grid-row: 1; align-self: start; flex-direction: column; width: 44px; margin-top: calc((clamp(152px, 14.5vw, 204px) - 70px) / 2); justify-content: center; gap: 8px; }
-  .home-shell .home-transcript-reveal { grid-column: 1; grid-row: 1; transform: translateX(14px) scale(.96); transform-origin: right center; }
-  .home-shell .home-video-transcript { margin-top: 0; border-radius: 20px 20px 4px 20px; }
+  .home-shell .home-video-side { display: contents; }
+  .home-shell .home-video-controls { grid-column: 1; grid-row: 1; align-self: start; flex-direction: column; width: 44px; margin-top: calc((clamp(152px, 14.5vw, 204px) - 70px) / 2); justify-content: center; gap: 8px; }
+  .home-shell .home-transcript-reveal { grid-column: 1 / -1; grid-row: 2; justify-self: end; width: min(100%, 440px); }
 }
 @media (width < 1500px) {
   .home-shell { --home-title-size: clamp(56px, min(9.5vw, 17svh), 204px); }
@@ -131,7 +196,8 @@
   .home-shell .home-description { font-size: 18px; line-height: 1.35; }
   .home-shell .home-personal { width: 100%; justify-content: center; padding: 0; }
   .home-shell .home-video-message { --home-portrait-size: clamp(128px, 22svh, 160px); align-items: center; }
-  .home-shell .home-portrait, .home-shell .home-video-controls { width: var(--home-portrait-size); }
+  .home-shell .home-video-controls { width: var(--home-portrait-size); }
+  .home-shell .home-video-player[data-floating="true"] { inset-inline: 50% auto; translate: -50% 0; }
   .home-shell .home-video-controls { margin-inline: auto; }
   .home-shell .home-project-list { grid-template-columns: minmax(0, 1fr); gap: 76px; }
   .home-shell .project-card, .home-shell .project-card:nth-child(-n+2) { grid-column: auto; }

@@ -4,6 +4,8 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
 import { ListIcon } from "@phosphor-icons/react/dist/csr/List";
+import { PauseIcon } from "@phosphor-icons/react/dist/csr/Pause";
+import { PlayIcon } from "@phosphor-icons/react/dist/csr/Play";
 import { SpotifyLogoIcon } from "@phosphor-icons/react/dist/csr/SpotifyLogo";
 import { TelegramLogoIcon } from "@phosphor-icons/react/dist/csr/TelegramLogo";
 import { TextAaIcon } from "@phosphor-icons/react/dist/csr/TextAa";
@@ -132,13 +134,101 @@ function HeroEmail() {
 
 function VideoGreeting() {
   const [expanded, setExpanded] = useState(false);
-  return <aside className="home-video-message" aria-label="Демонстрационное видеоприветствие">
-    <div className="home-portrait">
-      <img src="/assets/liza-avatar.webp" alt="Елизавета Грибовская" width="185" height="185" />
+  const [playing, setPlaying] = useState(false);
+  const [duration, setDuration] = useState(37);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [buffering, setBuffering] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
+  const [showPoster, setShowPoster] = useState(true);
+  const [scrolledPast, setScrolledPast] = useState(false);
+  const portrait = useRef(null);
+  const video = useRef(null);
+  const poster = "/assets/liza-greeting.webp";
+  const remaining = Math.ceil(Math.max(0, duration - currentTime));
+  const timeLabel = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+  const progress = Math.min(1, currentTime / duration);
+  const playbackStarted = playing || currentTime > 0;
+  const floating = scrolledPast && playbackStarted;
+
+  useEffect(() => {
+    if (!playbackStarted) return;
+    const anchor = portrait.current;
+    const header = anchor.closest(".home-shell").querySelector(".home-header");
+    let frame = 0;
+
+    function updatePosition() {
+      frame = 0;
+      setScrolledPast(anchor.getBoundingClientRect().top <= header.offsetHeight + 8);
+    }
+
+    function onViewportChange() {
+      if (!frame) frame = requestAnimationFrame(updatePosition);
+    }
+
+    updatePosition();
+    window.addEventListener("scroll", onViewportChange, { passive: true });
+    window.addEventListener("resize", onViewportChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onViewportChange);
+      window.removeEventListener("resize", onViewportChange);
+    };
+  }, [playbackStarted]);
+
+  function togglePlayback() {
+    const player = video.current;
+    if (player.paused) {
+      setPlaybackError(false);
+      player.play().catch(error => {
+        if (error.name !== "AbortError") setPlaybackError(true);
+      });
+    } else {
+      player.pause();
+    }
+  }
+
+  function finishPlayback({ currentTarget }) {
+    setPlaying(false);
+    setBuffering(false);
+    setShowPoster(true);
+    setScrolledPast(false);
+    setCurrentTime(0);
+    currentTarget.currentTime = 0;
+  }
+
+  return <aside className="home-video-message" aria-label="Видеоприветствие Лизы">
+    <div className="home-portrait" ref={portrait}>
+      <div className="home-video-player" data-floating={floating}>
+        <video ref={video} src="/assets/liza-greeting.mp4" poster={poster}
+          preload="metadata" playsInline aria-label="Видеоприветствие Елизаветы Грибовской"
+          onLoadedMetadata={({ currentTarget }) => {
+            if (Number.isFinite(currentTarget.duration) && currentTarget.duration > 0) setDuration(currentTarget.duration);
+          }}
+          onTimeUpdate={({ currentTarget }) => setCurrentTime(currentTarget.currentTime)}
+          onPlay={({ currentTarget }) => {
+            setPlaying(true);
+            setBuffering(currentTarget.readyState < 3);
+          }}
+          onPlaying={() => {
+            setBuffering(false);
+            setShowPoster(false);
+          }}
+          onWaiting={() => setBuffering(true)} onPause={() => setPlaying(false)} onEnded={finishPlayback} />
+        {showPoster && <img className="home-video-poster" src={poster} alt="" />}
+        <span className="home-video-progress" data-active={playing || currentTime > 0}
+          data-buffering={playing && buffering} data-start={currentTime === 0}
+          style={{ "--video-progress": `${progress * 100}%` }} aria-hidden="true" />
+        <button className="home-video-play" type="button" aria-label={playing ? "Поставить видео на паузу" : "Воспроизвести видеоприветствие"}
+          data-playing={playing} onClick={togglePlayback}>
+          {playing ? <PauseIcon size={20} weight="fill" aria-hidden="true" /> : <PlayIcon size={20} weight="fill" aria-hidden="true" />}
+        </button>
+        {floating && <span className="home-video-floating-time" aria-hidden="true">{timeLabel}</span>}
+        <span className="visually-hidden" role="status">{playbackError ? "Видео не удалось воспроизвести. Попробуйте ещё раз." : ""}</span>
+      </div>
     </div>
     <div className="home-video-side" data-expanded={expanded}>
       <div className="home-video-controls">
-        <span className="home-video-duration" aria-label="Демонстрационная длительность: 30 секунд">0:30</span>
+        <span className="home-video-duration" aria-label={`Осталось ${remaining} сек.`}>{timeLabel}</span>
         <button type="button" className="home-transcript-toggle" aria-expanded={expanded}
           aria-controls="home-video-transcript" aria-label={expanded ? "Скрыть транскрипцию" : "Показать транскрипцию"}
           title="Транскрипция" onClick={() => setExpanded(open => !open)}>
@@ -148,7 +238,8 @@ function VideoGreeting() {
       <div className="home-transcript-reveal" id="home-video-transcript" aria-hidden={!expanded} inert={!expanded}>
         <div className="home-transcript-clip">
         <div className="home-video-transcript">
-        <p>Привет, я Лиза! Я продуктовый дизайнер из Минска. Здесь собраны проекты, в которых я исследовала, проектировала и проверяла пользовательские сценарии.</p>
+        <p>Привет, меня зовут Лиза, я продуктовый дизайнер. Я люблю задавать много вопросов. Мне важно понять, что пытается сделать человек, где ему неудобно и почему. Из этого уже складывается решение.</p>
+        <p>В приложении Smart Home я выяснила, что жители чаще открывают дверь ключами, потому что домофон в приложении долго искать. Поэтому я вынесла его в настраиваемый быстрый доступ. Я провела два раунда тестов и проверила, что участники находят нужные функции и понимают, как настроить экран под себя. Об этом кейсе я рассказала ниже, в своём портфолио.</p>
         </div>
         </div>
       </div>
