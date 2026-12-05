@@ -128,26 +128,25 @@ export function HomeHeader({ currentPage = "home" }) {
             </button>
             <nav className="home-menu" id="home-navigation" ref={navigation} aria-label="Основная навигация"
               data-open={menuVisible} aria-hidden={!menuVisible} inert={!menuVisible}>
-              <a className="home-menu-mobile-home" href={sitePath("/#top")} onClick={closeFromLink}>Главная</a>
               <a href={sitePath("/#portfolio")} onClick={closeFromLink}>Портфолио</a>
               <a href={sitePath("/cv")} aria-current={currentPage === "cv" ? "page" : undefined} onClick={closeFromLink}>CV</a>
               <a href={sitePath(currentPage === "case" ? "#contacts" : currentPage === "cv" ? "/cv#contacts" : "/#contacts")} onClick={closeFromLink}>Контакты</a>
+              <a className="home-menu-track" href={SPOTIFY} target="_blank" rel="noopener noreferrer"
+                title="Djo — End of Beginning" aria-label="Djo — End of Beginning, открыть в Spotify"
+                onClick={closeFromLink}>
+                <SpotifyLogoIcon size={17} weight="fill" aria-hidden="true" />
+                <span>Djo<span className="home-menu-track-full"> — End of Beginning</span></span>
+              </a>
               <div className="home-menu-meta">
                 <span className="home-menu-location">Минск, Беларусь</span>
                 <div className="home-menu-contacts">
                   <a href={`mailto:${EMAIL}`} onClick={closeFromLink}>{EMAIL}</a>
-                  {contactRows.map(({ label, value, href }) => (
+                  {menuContactRows.map(({ label, href }) => (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer" onClick={closeFromLink}>
-                      {label === "Telegram" ? value : label}<ArrowUpRightIcon size={13} aria-hidden="true" />
+                      {label}<ArrowUpRightIcon size={13} aria-hidden="true" />
                     </a>
                   ))}
                 </div>
-                <a className="home-menu-track" href={SPOTIFY} target="_blank" rel="noopener noreferrer"
-                  title="Djo — End of Beginning" aria-label="Djo — End of Beginning, открыть в Spotify"
-                  onClick={closeFromLink}>
-                  <SpotifyLogoIcon size={17} weight="fill" aria-hidden="true" />
-                  <span>Djo<span className="home-menu-track-full"> — End of Beginning</span></span>
-                </a>
               </div>
             </nav>
           </div>
@@ -201,6 +200,10 @@ export async function copyText(text) {
 const contactRows = [
   { label: "Telegram", value: "@lisbetttyy", href: "https://t.me/lisbetttyy" },
   { label: "LinkedIn", value: "Elizaveta Gribovskaya", href: "https://www.linkedin.com/in/elizaveta-gribovskaya-a89780232/" },
+];
+const menuContactRows = [
+  ...contactRows.map(({ label, href }) => ({ label: label === "Telegram" ? "Телеграм" : label, href })),
+  { label: "Instagram", href: "https://www.instagram.com/lisbettty/" },
 ];
 
 export function HomeContacts() {
