@@ -1,4 +1,7 @@
-export const websiteCases = {
+// Re-enable the card, case page and published media together.
+export const publishIfcc = false;
+
+const ifccCase = {
   "/cases/ifcc": {
     id: "ifcc",
     title: "МФКЦ",
@@ -16,6 +19,10 @@ export const websiteCases = {
       { file: "ifcc-enquiry.png", preview: "case-gallery/ifcc-enquiry.webp", width: 1620, height: 2025, alt: "Форма заявки на планшете и телефоне" },
     ],
   },
+};
+
+export const websiteCases = {
+  ...(publishIfcc ? ifccCase : {}),
   "/cases/dana-mall": {
     id: "dana",
     title: "Dana Mall",

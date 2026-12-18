@@ -19,7 +19,7 @@ import { MotionToggle, ReadingProgress, prefersReducedMotion, useMotionSystem, u
 import { HomeHeader, HomeContacts, copyText } from "./HomeChrome.jsx";
 import { AnimatedHeadline, HomeAtmosphere, HomeIntro, SelectionFrame } from "./HomeMotion.jsx";
 import { WebsiteCasePage } from "./WebsiteCasePage.jsx";
-import { websiteCases } from "./website-cases.js";
+import { publishIfcc, websiteCases } from "./website-cases.js";
 import "./home.css";
 
 const cvPath = "/cv";
@@ -37,8 +37,10 @@ const projects = [
     poster: "/assets/smart-home-preview.webp", gif: "/assets/smart-home-preview.gif" },
   { id: "pro", title: "Про", path: "3b2b5d7501c380a0b5e3ca7492eef517", href: PRO_PATH, phone: true, motion: true, gif: "/assets/pro-motion.gif",
     category: "Проверка продукции · Mobile", description: "Приложение для мастеров и снабженцев: проверка изделий и заводских упаковок по штрихкоду", number: "02" },
-  { id: "ifcc", title: "МФКЦ", href: "/cases/ifcc", poster: "/assets/ifcc-cover.png",
-    category: "Real Estate · Web", description: "Сайт комплекса с навигацией по башням и панорамным обзором 360°", number: "03" },
+  ...(publishIfcc ? [
+    { id: "ifcc", title: "МФКЦ", href: "/cases/ifcc", poster: "/assets/ifcc-cover.png",
+      category: "Real Estate · Web", description: "Сайт комплекса с навигацией по башням и панорамным обзором 360°", number: "03" },
+  ] : []),
   { id: "cryptify", title: "Cryptify", href: CRYPTIFY_PATH, motion: true, gif: "/assets/cryptify-rocks-motion.gif", poster: "/assets/cryptify-last-frame.webp",
     category: "Fintech · Пет-проект", description: "Концепция финансового интерфейса: баланс, активы и динамика портфеля", number: "04" },
   { id: "dana", title: "Dana Mall", href: "/cases/dana-mall", poster: "/assets/dana-mockup-winter.png",

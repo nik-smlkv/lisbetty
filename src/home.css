@@ -242,13 +242,10 @@ html[data-motion="reduced"] .home-shell .home-transcript-reveal { transition: no
 }
 
 @media (min-width: 701px) {
-  .home-shell .project-card.project-ifcc { grid-column: 1 / span 4; grid-row: 2; }
   .home-shell .project-card.project-sopen { grid-column: 6 / span 7; grid-row: 2; margin-top: clamp(80px, 8.5vw, 200px); }
   .home-shell .project-card.project-dana { grid-column: 1 / span 7; grid-row: 3; margin-top: 0; }
   .home-shell .project-card.project-cryptify { grid-column: 9 / span 4; grid-row: 3; margin-top: clamp(80px, 8.5vw, 200px); }
 }
-.home-shell .project-ifcc .project-media { aspect-ratio: 4 / 5; }
-.home-shell .project-ifcc .project-artwork img { object-fit: contain; }
 
 @media (min-width: 701px) {
   .home-shell .project-card.project-dana .project-media { aspect-ratio: 16 / 9; }
@@ -325,6 +322,11 @@ html[data-motion="reduced"] .home-shell .home-transcript-reveal { transition: no
     grid-column: 6 / span 7;
     grid-row: 2;
     margin-top: clamp(80px, 8.5vw, 200px);
+  }
+
+  .home-shell .project-card.project-cryptify:nth-child(3) {
+    grid-column: 3 / span 8;
+    margin-top: 0;
   }
 
   .home-shell .project-card.project-sopen {
